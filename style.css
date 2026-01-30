@@ -1,0 +1,139 @@
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Cormorant Garamond", serif;
+    background: linear-gradient(180deg, #030305, #0b0b10);
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* NAV */
+#navDiv {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 2% 5%;
+    display: flex;
+    align-items: center;
+    gap: 4%;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    z-index: 10;
+}
+
+#logo {
+    letter-spacing: 0.4em;
+    color: #d4af37;
+    margin-right: auto;
+}
+
+.navBtns {
+    background: transparent;
+    border: none;
+    color: #ddd;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding-bottom: 0.3em;
+}
+
+.navBtns:hover,
+.navSelected {
+    color: #d4af37;
+    border-bottom: 1px solid #d4af37;
+}
+
+/* SHOWROOM */
+#showRoom {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 520px;
+    padding: 5%;
+    text-align: center;
+    border-radius: 1rem;
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.04),
+            rgba(255, 255, 255, 0.02));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+#carName {
+    margin-bottom: 5%;
+    color: #f0d98a;
+    letter-spacing: 0.2em;
+}
+
+/* SLIDER */
+.slider {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#carImage {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: opacity 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.slider button {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: #d4af37;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#prevBtn {
+    left: -5%;
+}
+
+#nextBtn {
+    right: -5%;
+}
+
+/* POPUP OVERLAY */
+#popupOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: flex-end;
+    z-index: 20;
+}
+
+/* POPUP PANEL */
+#popupPanel {
+    width: 100%;
+    height: 75%;
+    background: #000;
+    border-radius: 1.5rem 1.5rem 0 0;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+/* ACTIVE STATES */
+#popupOverlay.active {
+    display: flex;
+}
+
+#popupOverlay.active #popupPanel {
+    transform: translateY(0);
+}
